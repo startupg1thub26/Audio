@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioQuest - Your Audio Adventure</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Login Screen -->
+        <section id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="login-header">
+                    <button class="back-btn" onclick="showScreen('login-screen')">←</button>
+                    <h1 class="brand-title">AudioQuest</h1>
+                </div>
+                
+                <div class="login-content">
+                    <p class="tagline">Tune into your next adventure.</p>
+                    
+                    <form class="login-form" onsubmit="handleLogin(event)">
+                        <input type="email" placeholder="Email or Username" class="input-field" required>
+                        <input type="password" placeholder="Password" class="input-field" required>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                        <button type="submit" class="btn-primary">Log In →</button>
+                    </form>
+                    
+                    <div class="divider">OR CONTINUE WITH</div>
+                    
+                    <button class="btn-social" onclick="handleSocialLogin()">Continue with Google</button>
+                    
+                    <p class="signup-text">Don't have an account? <a href="#" onclick="showScreen('signup-screen')">Sign Up</a></p>
+                    
+                    <p class="terms">By continuing, you agree to our <a href="#">Terms & Privacy Policy</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signup Screen -->
+        <section id="signup-screen" class="screen">
+            <div class="login-container">
+                <div class="login-header">
+                    <button class="back-btn" onclick="showScreen('login-screen')">←</button>
+                    <h1 class="brand-title">AudioQuest</h1>
+                </div>
+                
+                <div class="login-content">
+                    <p class="tagline">Join the adventure.</p>
+                    
+                    <form class="login-form" onsubmit="handleSignup(event)">
+                        <input type="text" placeholder="Full Name" class="input-field" required>
+                        <input type="email" placeholder="Email" class="input-field" required>
+                        <input type="password" placeholder="Password" class="input-field" required>
+                        <input type="password" placeholder="Confirm Password" class="input-field" required>
+                        <button type="submit" class="btn-primary">Create Account →</button>
+                    </form>
+                    
+                    <p class="signup-text">Already have an account? <a href="#" onclick="showScreen('login-screen')">Log In</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main App (Logged In) -->
+        <section id="main-screen" class="screen">
+            <div class="app-container">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <h2 class="brand-logo">Q</h2>
+                    </div>
+                    
+                    <nav class="sidebar-nav">
+                        <button class="nav-item active" onclick="switchTab('feed')">
+                            <span class="nav-icon">🏠</span>
+                            <span class="nav-label">For You</span>
+                        </button>
+                        <button class="nav-item" onclick="switchTab('library')">
+                            <span class="nav-icon">📚</span>
+                            <span class="nav-label">Library</span>
+                        </button>
+                        <button class="nav-item" onclick="switchTab('search')">
+                            <span class="nav-icon">🔍</span>
+                            <span class="nav-label">Search</span>
+                        </button>
+                        <button class="nav-item" onclick="switchTab('settings')">
+                            <span class="nav-icon">⚙️</span>
+                            <span class="nav-label">Settings</span>
+                        </button>
+                    </nav>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="main-content">
+                    <!-- Header -->
+                    <header class="app-header">
+                        <h1 class="greeting">Good Evening, Alex</h1>
+                        <div class="header-actions">
+                            <button class="icon-btn" onclick="switchTab('search')">🔍</button>
+                        </div>
+                    </header>
+
+                    <!-- Feed Tab -->
+                    <div id="feed-tab" class="content-tab active">
+                        <!-- Featured Content -->
+                        <section class="featured-section">
+                            <h2 class="section-title">Featured</h2>
+                            <div class="featured-card">
+                                <div class="featured-image">
+                                    <div class="featured-badge">45 min. Audio Story</div>
+                                </div>
+                                <div class="featured-info">
+                                    <h3>Coastal Vibes</h3>
+                                    <p>Immersive soundscapes for deep focus and meditation</p>
+                                </div>
+                                <button class="btn-play">▶</button>
+                            </div>
+                        </section>
+
+                        <!-- Now Playing -->
+                        <section class="now-playing-section">
+                            <h2 class="section-title">Now Playing</h2>
+                            <div class="now-playing-card">
+                                <div class="album-art"></div>
+                                <div class="playing-info">
+                                    <h3>The Midnight Story</h3>
+                                    <p>Neon Narrator</p>
+                                </div>
+                                <button class="btn-pause">⏸</button>
+                            </div>
+                        </section>
+
+                        <!-- Trending Podcasts -->
+                        <section class="trending-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Trending Podcasts</h2>
+                                <a href="#" class="see-all">See All →</a>
+                            </div>
+                            <div class="content-grid">
+                                <div class="content-card">
+                                    <div class="card-image podcast"></div>
+                                    <h4>Design Matters</h4>
+                                    <span class="badge">New Episode</span>
+                                </div>
+                                <div class="content-card">
+                                    <div class="card-image podcast"></div>
+                                    <h4>Tech Weekly</h4>
+                                    <span class="badge">Morning</span>
+                                </div>
+                                <div class="content-card">
+                                    <div class="card-image podcast"></div>
+                                    <h4>Daily Update</h4>
+                                    <span class="badge">Updated</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- New Releases -->
+                        <section class="releases-section">
+                            <div class="section-header">
+                                <h2 class="section-title">New Releases</h2>
+                                <a href="#" class="see-all">See All →</a>
+                            </div>
+                            <div class="content-grid">
+                                <div class="content-card">
+                                    <div class="card-image music"></div>
+                                    <h4>Midnight in Tokyo</h4>
+                                    <p class="artist">Lorde Album</p>
+                                    <p class="duration">3:42</p>
+                                </div>
+                                <div class="content-card">
+                                    <div class="card-image music"></div>
+                                    <h4>Rainy Days Single</h4>
+                                    <p class="artist">Various Artists</p>
+                                    <p class="duration">4:11</p>
+                                </div>
+                                <div class="content-card">
+                                    <div class="card-image music"></div>
+                                    <h4>Deep Dive Podcast</h4>
+                                    <p class="artist">Vox Podcast</p>
+                                    <p class="duration">22:00</p>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Library Tab -->
+                    <div id="library-tab" class="content-tab">
+                        <div class="library-header">
+                            <h2 class="section-title">My Library</h2>
+                            <a href="#" class="see-all">See All</a>
+                        </div>
+
+                        <div class="library-grid">
+                            <div class="library-item">
+                                <div class="library-image"></div>
+                                <h4>The Midnight Library</h4>
+                                <p class="artist">Sarah Penner</p>
+                                <button class="btn-play-small">▶</button>
+                            </div>
+                            <div class="library-item">
+                                <div class="library-image"></div>
+                                <h4>Echoes of Time</h4>
+                                <p class="artist">Matt Haig</p>
+                                <button class="btn-play-small">▶</button>
+                            </div>
+                            <div class="library-item">
+                                <div class="library-image"></div>
+                                <h4>Project Hail Mary</h4>
+                                <p class="artist">Andy Weir</p>
+                                <button class="btn-play-small">▶</button>
+                            </div>
+                        </div>
+
+                        <div class="library-section">
+                            <h3 class="section-title">Playlists</h3>
+                            <div class="playlist-list">
+                                <div class="playlist-item">
+                                    <span>Road Trip 2023</span>
+                                    <span class="count">48 songs</span>
+                                </div>
+                                <div class="playlist-item">
+                                    <span>Sleep Stories</span>
+                                    <span class="count">8 items</span>
+                                </div>
+                                <div class="playlist-item">
+                                    <span>Sunday Morning Jazz</span>
+                                    <span class="count">12 songs</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search Tab -->
+                    <div id="search-tab" class="content-tab">
+                        <div class="search-container">
+                            <input type="text" class="search-input" placeholder="Artists, stories, or moods...">
+                        </div>
+
+                        <div class="search-content">
+                            <h3 class="section-title">Search Results</h3>
+                            <div class="search-results">
+                                <div class="search-result-item">
+                                    <div class="result-image"></div>
+                                    <div class="result-info">
+                                        <h4>Story Title</h4>
+                                        <p>Category</p>
+                                    </div>
+                                    <button class="btn-play-small">▶</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div id="settings-tab" class="content-tab">
+                        <div class="settings-container">
+                            <div class="settings-header">
+                                <h2 class="section-title">Settings</h2>
+                            </div>
+
+                            <div class="profile-section">
+                                <div class="profile-avatar"></div>
+                                <h3>Alex Doe</h3>
+                                <p>alex.doe@example.com</p>
+                                <button class="btn-secondary">Edit Profile</button>
+                            </div>
+
+                            <div class="settings-group">
+                                <h4>Playback</h4>
+                                <div class="setting-item">
+                                    <span>HD Streaming Quality</span>
+                                    <select class="select-input">
+                                        <option>High</option>
+                                        <option>Standard</option>
+                                        <option>Low</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <span>Download Quality</span>
+                                    <select class="select-input">
+                                        <option>Standard</option>
+                                        <option>High</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h4>Storage</h4>
+                                <div class="storage-info">
+                                    <p>32.4 GB used of 128 GB</p>
+                                    <div class="storage-bar">
+                                        <div class="storage-used" style="width: 25%"></div>
+                                    </div>
+                                </div>
+                                <button class="btn-tertiary" onclick="switchTab('upload')">Clear Cache</button>
+                            </div>
+
+                            <div class="settings-group">
+                                <h4>Upload Content</h4>
+                                <button class="btn-primary" onclick="switchTab('upload')">Upload Audio File</button>
+                            </div>
+
+                            <button class="btn-logout" onclick="handleLogout()">Log Out</button>
+                        </div>
+                    </div>
+
+                    <!-- Upload Tab -->
+                    <div id="upload-tab" class="content-tab">
+                        <div class="upload-container">
+                            <div class="upload-header">
+                                <button class="back-btn" onclick="switchTab('settings')">←</button>
+                                <h2 class="section-title">Upload Content</h2>
+                            </div>
+
+                            <form class="upload-form" onsubmit="handleUpload(event)">
+                                <div class="upload-area" ondrop="handleDrop(event)" ondragover="handleDragOver(event)">
+                                    <div class="upload-icon">📁</div>
+                                    <p>MP3, WAV, or AAC (Max 500MB)</p>
+                                    <button type="button" class="btn-secondary">Browse Files</button>
+                                </div>
+
+                                <input type="file" id="file-input" class="hidden-input" accept="audio/*">
+
+                                <div class="form-group">
+                                    <label>Title</label>
+                                    <input type="text" placeholder="e.g., The Midnight Journey" class="input-field" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea placeholder="What is this story about?...." class="textarea-field"></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select class="select-input">
+                                        <option>Adventure</option>
+                                        <option>Music</option>
+                                        <option>Podcast</option>
+                                        <option>Focus</option>
+                                        <option>Workout</option>
+                                        <option>Sleep</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Cover Art</label>
+                                    <p class="hint">Add a cover image - High quality square image recommended.</p>
+                                    <button type="button" class="btn-secondary">Select Image</button>
+                                </div>
+
+                                <button type="submit" class="btn-primary">Publish Now →</button>
+                            </form>
+                        </div>
+                    </div>
+                </main>
+
+                <!-- Now Playing Bar -->
+                <div class="now-playing-bar">
+                    <div class="playing-track">
+                        <div class="track-image"></div>
+                        <div class="track-info">
+                            <h4>Now Playing Song</h4>
+                            <p>Artist Name</p>
+                        </div>
+                    </div>
+                    <div class="playback-controls">
+                        <button class="control-btn">⏮</button>
+                        <button class="control-btn play-btn">▶</button>
+                        <button class="control-btn">⏭</button>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 35%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
